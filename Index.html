@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Swesha 🖤</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#ff1a4d;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+}
+
+h1{
+    font-size:40px;
+    letter-spacing:2px;
+}
+
+button{
+    margin-top:40px;
+    padding:20px 50px;
+    font-size:22px;
+    border:none;
+    border-radius:40px;
+    background:#ff1a4d;
+    color:black;
+    cursor:pointer;
+    box-shadow:0 0 25px #ff1a4d;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 45px red;
+}
+
+#message{
+    margin-top:40px;
+    font-size:28px;
+    min-height:80px;
+}
+
+.heart{
+    position:absolute;
+    color:#ff1a4d;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+.kitty{
+    font-size:70px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{text-shadow:0 0 15px red;}
+    50%{text-shadow:0 0 35px #ff1a4d;}
+    100%{text-shadow:0 0 15px red;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hi Swesha 🖤</h1>
+    <button onclick="next()">Tap Me ❤️</button>
+    <div id="message"></div>
+</div>
+
+<script>
+
+let step = 0;
+
+let messages = [
+"Just something small for you...",
+"I like your energy.",
+"I like your smile.",
+"I like being around you.",
+"Will you be my Valentine? 🖤❤️"
+];
+
+function next(){
+    if(step < messages.length){
+        document.getElementById("message").innerHTML = messages[step];
+        step++;
+    } else {
+        finalScreen();
+    }
+}
+
+function finalScreen(){
+    document.querySelector(".container").innerHTML =
+    "<div class='kitty'>🐱🎀</div><br><div style='font-size:32px;'>Swesha 🖤<br>You’re my favorite.</div>";
+
+    setInterval(()=>{
+        let heart = document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.classList.add("heart");
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.fontSize = (25 + Math.random()*25)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },400);
+}
+
+</script>
+
+</body>
+</html>
